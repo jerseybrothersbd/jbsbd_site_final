@@ -1,9 +1,17 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import {
-  Mail,
-  ArrowUpRight,
-} from 'lucide-react';
+import { 
+  MdMailOutline, 
+  MdArrowForward,
+  MdCall 
+} from 'react-icons/md';
+import { 
+  FaInstagram, 
+  FaFacebook, 
+  FaWhatsapp 
+} from 'react-icons/fa';
+import { 
+  FiArrowUpRight 
+} from 'react-icons/fi';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -14,7 +22,7 @@ const Footer = () => {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-zinc-700 to-transparent" />
       
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
           
           {/* Brand Section */}
           <div className="lg:col-span-1">
@@ -36,86 +44,105 @@ const Footer = () => {
             </h3>
 
             <ul className="space-y-4">
-              {[
-                'New Arrivals',
-                'Club Kits',
-                'National Teams',
-                'Retro Classics',
-              ].map((item) => (
-                <li key={item}>
-                  <Link
-                    href="#"
-                    className="text-sm text-zinc-300 hover:text-white transition-colors duration-200 flex items-center group"
-                  >
-                    {item}
-
-                    <ArrowUpRight className="ml-1 w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-y-1 group-hover:translate-y-0" />
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link
+                  href="/products"
+                  className="text-sm text-zinc-300 hover:text-white transition-colors duration-200 flex items-center group"
+                >
+                  New Arrivals
+                  <FiArrowUpRight className="ml-1 w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-y-1 group-hover:translate-y-0" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products"
+                  className="text-sm text-zinc-300 hover:text-white transition-colors duration-200 flex items-center group"
+                >
+                  Club Kits
+                  <FiArrowUpRight className="ml-1 w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-y-1 group-hover:translate-y-0" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products"
+                  className="text-sm text-zinc-300 hover:text-white transition-colors duration-200 flex items-center group"
+                >
+                  WorldCup Jersey
+                  <FiArrowUpRight className="ml-1 w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-y-1 group-hover:translate-y-0" />
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/products"
+                  className="text-sm text-zinc-300 hover:text-white transition-colors duration-200 flex items-center group"
+                >
+                  National Teams
+                  <FiArrowUpRight className="ml-1 w-3 h-3 opacity-0 group-hover:opacity-100 transition-all -translate-y-1 group-hover:translate-y-0" />
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Support */}
+          {/* Support Section */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-6">
               Support
             </h3>
 
-            <ul className="space-y-4">
-              {[
-                'Order Tracking',
-                'Size Guide',
-                'Shipping Policy',
-                'Terms of Service',
-              ].map((item) => (
-                <li key={item}>
+            <div className="space-y-4">
+              <div>
+                <p className="text-sm text-zinc-400 mb-2">Email Us</p>
+                <a
+                  href="mailto:jerseybrothersbd@gmail.com"
+                  className="text-sm text-zinc-300 hover:text-white transition-colors flex items-center gap-2 group"
+                >
+                  <MdMailOutline className="w-4 h-4" />
+                  jerseybrothersbd@gmail.com
+                </a>
+              </div>
+
+              <div>
+                <p className="text-sm text-zinc-400 mb-2">WhatsApp Support</p>
+                <a
+                  href="https://wa.me/8801331669216"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-zinc-300 hover:text-white transition-colors flex items-center gap-2 group"
+                >
+                  <FaWhatsapp className="w-4 h-4" />
+                  +880 1331-669216
+                </a>
+              </div>
+
+              {/* Social Links */}
+              <div className="pt-4">
+                <p className="text-sm text-zinc-400 mb-3">Follow Us</p>
+                <div className="flex gap-4">
                   <Link
-                    href="#"
-                    className="text-sm text-zinc-300 hover:text-white transition-colors duration-200"
+                    href="https://www.instagram.com/jerseybrothersbd"
+                    target="_blank"
+                    className="p-2 rounded-full border border-zinc-800 hover:border-zinc-400 transition-all duration-300 group"
                   >
-                    {item}
+                    <FaInstagram className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* Contact & Socials */}
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">
-                Get in touch
-              </h3>
+                  <Link
+                    href="https://www.facebook.com/jerseybrothersbd"
+                    target="_blank"
+                    className="p-2 rounded-full border border-zinc-800 hover:border-zinc-400 transition-all duration-300 group"
+                  >
+                    <FaFacebook className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
+                  </Link>
 
-              <a
-                href="mailto:jerseybrothersbd@gmail.com"
-                className="text-sm font-medium hover:text-zinc-400 transition-colors break-all"
-              >
-                jerseybrothersbd@gmail.com
-              </a>
-            </div>
-
-            <div className="flex gap-4">
-              <Link
-                href="https://www.instagram.com/jerseybrothersbd"
-                target="_blank"
-                className="p-3 rounded-full border border-zinc-800 hover:border-zinc-400 transition-all duration-300 group"
-              >
-                <span className="w-5 h-5 text-zinc-400 group-hover:text-white text-lg">
-                  📷
-                </span>
-              </Link>
-
-              <Link
-                href="https://www.facebook.com/jerseybrothersbd"
-                target="_blank"
-                className="p-3 rounded-full border border-zinc-800 hover:border-zinc-400 transition-all duration-300 group"
-              >
-                <span className="w-5 h-5 text-zinc-400 group-hover:text-white text-lg">
-                  📘
-                </span>
-              </Link>
+                  <Link
+                    href="https://wa.me/8801331669216"
+                    target="_blank"
+                    className="p-2 rounded-full border border-zinc-800 hover:border-zinc-400 transition-all duration-300 group"
+                  >
+                    <FaWhatsapp className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" />
+                  </Link>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -124,21 +151,6 @@ const Footer = () => {
         <div className="pt-8 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="text-zinc-500 text-[10px] uppercase tracking-[0.2em]">
             © {currentYear} Jersey Brother BD — All Rights Reserved.
-          </div>
-
-          {/* Payment Icons / Security */}
-          <div className="flex items-center gap-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
-            <div className="w-8 h-5 bg-zinc-700 rounded-sm italic font-black text-[8px] flex items-center justify-center text-black">
-              VISA
-            </div>
-
-            <div className="w-8 h-5 bg-zinc-700 rounded-sm italic font-black text-[8px] flex items-center justify-center text-black">
-              MC
-            </div>
-
-            <div className="w-8 h-5 bg-zinc-700 rounded-sm italic font-black text-[8px] flex items-center justify-center text-black">
-              BKASH
-            </div>
           </div>
         </div>
       </div>
